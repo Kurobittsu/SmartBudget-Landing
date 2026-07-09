@@ -6,14 +6,20 @@ Proyecto de evaluación del Módulo 3: *Desarrollo de la Interfaz de Usuario Web
 
 ## Vista previa
 
-**Desktop**
-![Vista desktop](assets/screenshots/desktop_1440px.png)
+<table>
+  <tr>
+    <td align="center"><strong>Desktop</strong></td>
+    <td align="center"><strong>Tablet (768px)</strong></td>
+    <td align="center"><strong>Mobile (360px)</strong></td>
+  </tr>
+  <tr>
+    <td><img src="assets/screenshots/preview_desktop_1440px.png" width="280"></td>
+    <td><img src="assets/screenshots/preview_tablet_768px.png" width="180"></td>
+    <td><img src="assets/screenshots/preview_mobile_360px.png" width="120"></td>
+  </tr>
+</table>
 
-**Tablet (768px)**
-![Vista tablet](assets/screenshots/tablet_768px.png)
-
-**Mobile (360px)**
-![Vista mobile](assets/screenshots/mobile_360px.png)
+*Capturas completas de página disponibles en `assets/screenshots/` (sin el prefijo `preview_`).*
 
 ## Estructura del proyecto
 
