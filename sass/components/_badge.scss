@@ -1,0 +1,31 @@
+// =============================================
+// COMPONENTS / BADGE
+// Bloque: .badge
+// Modificadores: .badge--coral, .badge--sun
+// =============================================
+@use 'sass:color';
+@use '../abstracts/variables';
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: variables.$space-1;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: variables.$fs-sm;
+  font-weight: variables.$fw-semibold;
+  line-height: 1;
+  white-space: nowrap;
+  background-color: rgba(variables.$color-primary, 0.18);
+  color: color.adjust(variables.$color-primary-dark, $lightness: -12%);
+
+  &--coral {
+    background-color: rgba(variables.$color-accent, 0.18);
+    color: color.adjust(variables.$color-accent-dark, $lightness: -8%);
+  }
+
+  &--sun {
+    background-color: rgba(variables.$color-highlight, 0.28);
+    color: color.adjust(variables.$color-highlight, $lightness: -35%);
+  }
+}

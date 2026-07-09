@@ -1,0 +1,23 @@
+// =============================================
+// LAYOUT / GRID
+// Bloque: .grid
+// Modificadores: .grid--2, .grid--3, .grid--4
+// =============================================
+@use '../abstracts/variables';
+@use '../abstracts/mixins';
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: variables.$space-3;
+
+  @include mixins.respond(md) {
+    &--2 { grid-template-columns: repeat(2, 1fr); }
+    &--3 { grid-template-columns: repeat(3, 1fr); }
+    &--4 { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @include mixins.respond(lg) {
+    &--4 { grid-template-columns: repeat(4, 1fr); }
+  }
+}

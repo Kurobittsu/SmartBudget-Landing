@@ -1,0 +1,103 @@
+// =============================================
+// COMPONENTS / NAVBAR
+// Bloque: .navbar
+// Elementos: .navbar__inner, .navbar__logo, .navbar__list,
+//            .navbar__link, .navbar__toggle
+// Modificador: .navbar__link--active
+// Fondo blanco, alineado al prototipo de Figma
+// =============================================
+@use '../abstracts/variables';
+@use '../abstracts/mixins';
+
+.navbar {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: variables.$header-height;
+  z-index: variables.$z-header;
+  background-color: rgba(variables.$color-paper, 0.96);
+  box-shadow: 0 1px 0 rgba(variables.$color-ink, 0.08);
+  backdrop-filter: blur(6px);
+
+  &__inner {
+    @include mixins.container;
+    @include mixins.flex(row, space-between, center);
+    height: 100%;
+  }
+
+  &__logo {
+    @include mixins.flex(row, flex-start, center, variables.$space-1);
+    font-family: variables.$font-display;
+    font-weight: variables.$fw-bold;
+    font-size: variables.$fs-base;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: variables.$color-ink;
+  }
+
+  &__toggle {
+    display: block;
+    color: variables.$color-ink;
+    font-size: variables.$fs-xl;
+
+    @include mixins.respond(md) {
+      display: none;
+    }
+  }
+
+  &__list {
+    @include mixins.flex(column, flex-start, flex-start, variables.$space-3);
+
+    position: absolute;
+    top: variables.$header-height;
+    left: 0;
+    right: 0;
+    background-color: variables.$color-paper;
+    padding: variables.$space-3;
+    max-height: 0;
+    overflow: hidden;
+    box-shadow: variables.$shadow-soft;
+    transition: max-height 0.3s ease;
+
+    &.is-open {
+      max-height: 320px;
+    }
+
+    @include mixins.respond(md) {
+      position: static;
+      flex-direction: row;
+      align-items: center;
+      max-height: none;
+      overflow: visible;
+      background-color: transparent;
+      box-shadow: none;
+      padding: 0;
+      gap: variables.$space-4;
+    }
+  }
+
+  &__link {
+    @include mixins.transition(color);
+    @include mixins.focus-ring;
+
+    font-size: variables.$fs-base;
+    font-weight: variables.$fw-regular;
+    color: variables.$color-ink;
+
+    &:hover {
+      color: variables.$color-primary;
+    }
+
+    &--active {
+      color: variables.$color-primary;
+    }
+  }
+
+  &__cta {
+    display: none;
+
+    @include mixins.respond(md) {
+      display: inline-flex;
+    }
+  }
+}

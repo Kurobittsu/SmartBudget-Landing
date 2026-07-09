@@ -1,0 +1,8 @@
+// =============================================
+// ABSTRACTS / FUNCTIONS
+// =============================================
+
+// Convierte px a rem asumiendo base de 16px
+@function rem($px, $base: 16) {
+  @return ($px / $base) * 1rem;
+}

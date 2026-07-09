@@ -1,0 +1,126 @@
+// =============================================
+// LAYOUT / HERO
+// Bloque: .hero
+// Elementos: .hero__content, .hero__visual
+// Fondo lavanda plano, alineado al prototipo de Figma
+// =============================================
+@use '../abstracts/variables';
+@use '../abstracts/mixins';
+
+.hero {
+  position: relative;
+  background-color: variables.$color-paper-alt;
+  color: variables.$color-ink;
+  overflow: hidden;
+  padding-block: variables.$space-6 variables.$space-6;
+
+  &__inner {
+    @include mixins.container;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: variables.$space-5;
+    align-items: center;
+  }
+
+  &__content {
+    max-width: 466px;
+    text-align: center; // en mobile todo el contenido va centrado
+
+    @include mixins.respond(lg) {
+      text-align: left;
+    }
+  }
+
+  &__title {
+    color: variables.$color-ink;
+    margin-bottom: variables.$space-3;
+    font-size: 50px; // valor exacto de Figma en mobile
+    line-height: 60px;
+
+    @include mixins.respond(lg) {
+      font-size: variables.$fs-3xl;
+      line-height: 1.15;
+    }
+  }
+
+  &__lead {
+    color: variables.$color-ink;
+    opacity: 0.5;
+    font-size: variables.$fs-base;
+    margin-bottom: variables.$space-4;
+    max-width: 46ch;
+    margin-inline: auto; // centrado en mobile
+
+    @include mixins.respond(lg) {
+      margin-inline: 0;
+    }
+  }
+
+  &__actions {
+    @include mixins.flex(column, flex-start, center, variables.$space-2);
+  }
+
+  // El botón secundario ("Conocer más") solo se muestra en desktop
+  &__secondary-action {
+    display: none;
+  }
+
+  &__visual {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    width: 100%;
+    max-width: 320px;
+    background-color: variables.$color-white;
+    border-radius: 10px;
+    box-shadow: variables.$shadow-soft;
+    aspect-ratio: 1 / 1; // cuadrada en mobile
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    @include mixins.respond(lg) {
+      max-width: 500px;
+      aspect-ratio: 500 / 460;
+    }
+  }
+
+  // --- Tablet en adelante: acciones en fila ---
+  @include mixins.respond(sm) {
+    &__actions {
+      flex-direction: row;
+      justify-content: center;
+    }
+  }
+
+  // --- Desktop: layout de 2 columnas (texto | ilustración) ---
+  @include mixins.respond(lg) {
+    padding-block: variables.$space-6 variables.$space-6;
+
+    &__actions {
+      justify-content: flex-start;
+    }
+
+    &__secondary-action {
+      display: inline-flex;
+    }
+
+    &__inner {
+      grid-template-columns: 1fr 500px;
+      gap: 114px; // espacio exacto entre columnas en Figma (1080 - 466 - 500)
+      justify-content: center;
+    }
+
+    &__visual {
+      justify-self: end;
+    }
+  }
+}

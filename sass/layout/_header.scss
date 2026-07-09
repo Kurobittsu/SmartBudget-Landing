@@ -1,0 +1,16 @@
+// =============================================
+// LAYOUT / HEADER
+// Reserva el espacio que ocupa el navbar fijo
+// =============================================
+@use '../abstracts/variables';
+@use '../abstracts/mixins';
+
+.page {
+  &__spacer {
+    height: 80px;
+
+    @include mixins.respond(lg) {
+      height: variables.$header-height; // 100px
+    }
+  }
+}

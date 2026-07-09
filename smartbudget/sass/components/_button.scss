@@ -1,0 +1,71 @@
+// =============================================
+// COMPONENTS / BUTTON
+// Bloque: .btn
+// Modificadores: .btn--primary, .btn--outline, .btn--lg
+// =============================================
+@use '../abstracts/variables';
+@use '../abstracts/mixins';
+
+.btn {
+  @include mixins.flex(row, center, center, variables.$space-1);
+  @include mixins.transition(background-color, transform, box-shadow);
+  @include mixins.focus-ring;
+
+  display: inline-flex;
+  padding: variables.$space-2 variables.$space-3;
+  border-radius: variables.$radius-pill;
+  font-weight: variables.$fw-regular;
+  font-size: variables.$fs-base;
+  white-space: nowrap;
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  // --- Modificador: primario (relleno azul marino) ---
+  &--primary {
+    background-color: variables.$color-primary;
+    color: variables.$color-white;
+
+    &:hover {
+      background-color: variables.$color-primary-dark;
+    }
+  }
+
+  // --- Modificador: contorno ---
+  &--outline {
+    background-color: transparent;
+    color: variables.$color-paper;
+    border: 2px solid rgba(variables.$color-paper, 0.5);
+
+    &:hover {
+      border-color: variables.$color-paper;
+      background-color: rgba(variables.$color-paper, 0.08);
+    }
+  }
+
+  // --- Modificador: contorno oscuro (sobre fondos claros) ---
+  &--outline-dark {
+    background-color: transparent;
+    color: variables.$color-ink;
+    border: 1px solid #C4C4C4;
+
+    &:hover {
+      border-color: variables.$color-ink;
+      background-color: rgba(variables.$color-ink, 0.05);
+    }
+  }
+
+  // --- Modificador: tamaño grande (200x64, valor exacto de Figma) ---
+  &--lg {
+    width: 200px;
+    height: 64px;
+    padding: 0 variables.$space-4;
+    font-size: variables.$fs-base;
+  }
+
+  // --- Modificador: ancho completo (mobile) ---
+  &--block {
+    width: 100%;
+  }
+}

@@ -1,0 +1,62 @@
+// =============================================
+// LAYOUT / STEPS
+// Bloque: .steps
+// Elementos: .steps__item, .steps__number, .steps__body
+// =============================================
+@use '../abstracts/variables';
+@use '../abstracts/mixins';
+
+.steps {
+  @include mixins.flex(column, flex-start, stretch, variables.$space-4);
+}
+
+.steps__item {
+  @include mixins.flex(row, flex-start, flex-start, variables.$space-3);
+  padding-bottom: variables.$space-4;
+  border-bottom: 1px solid rgba(variables.$color-ink, 0.1);
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.steps__number {
+  @include mixins.flex(row, center, center);
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: variables.$color-ink;
+  color: variables.$color-primary;
+  font-family: variables.$font-display;
+  font-weight: variables.$fw-semibold;
+}
+
+.steps__body {
+  flex: 1;
+}
+
+.steps__title {
+  margin-bottom: variables.$space-1;
+}
+
+@include mixins.respond(md) {
+  .steps {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .steps__item {
+    flex-direction: column;
+    border-bottom: none;
+    border-right: 1px solid rgba(variables.$color-ink, 0.1);
+    padding-right: variables.$space-3;
+    padding-bottom: 0;
+
+    &:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+  }
+}

@@ -1,0 +1,41 @@
+// =============================================
+// MAIN.SCSS
+// Punto de entrada — arquitectura 7-1
+// Usa @use (sistema de módulos de Sass) en vez
+// de @import, tal como se trabajó en clase.
+// El orden de importación importa: de lo más
+// genérico (abstracts) a lo más específico (pages)
+// =============================================
+
+// 1. Abstracts (variables, mixins, funciones — no generan CSS)
+@use 'abstracts/variables';
+@use 'abstracts/functions';
+@use 'abstracts/mixins';
+
+// 2. Vendors (librerías de terceros)
+@use 'vendors/normalize';
+
+// 3. Base (reset, tipografía, estilos generales)
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/base';
+
+// 4. Components (piezas reutilizables de UI)
+@use 'components/button';
+@use 'components/badge';
+@use 'components/card';
+@use 'components/navbar';
+@use 'components/testimonial';
+
+// 5. Layout (estructura de la página)
+@use 'layout/header';
+@use 'layout/hero';
+@use 'layout/grid';
+@use 'layout/cta';
+@use 'layout/footer';
+
+// 6. Pages (estilos específicos de una vista)
+@use 'pages/home';
+
+// 7. Themes (variantes de marca / modo oscuro futuro)
+@use 'themes/default';

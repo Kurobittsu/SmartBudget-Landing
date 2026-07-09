@@ -1,0 +1,11 @@
+// =============================================
+// LAYOUT / HEADER
+// Reserva el espacio que ocupa el navbar fijo
+// =============================================
+@use '../abstracts/variables';
+
+.page {
+  &__spacer {
+    height: variables.$header-height;
+  }
+}

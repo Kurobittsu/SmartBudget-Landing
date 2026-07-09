@@ -1,0 +1,71 @@
+// =============================================
+// COMPONENTS / TESTIMONIAL
+// Bloque: .testimonial
+// Elementos: .testimonial__quote, .testimonial__author,
+//            .testimonial__avatar, .testimonial__name, .testimonial__stars
+// Valores ajustados a los reales del prototipo Figma
+// =============================================
+@use '../abstracts/variables';
+@use '../abstracts/mixins';
+
+.testimonial {
+  @include mixins.flex(column, center, center, 80px);
+  max-width: 960px;
+  margin-inline: auto; // centrado en mobile
+  text-align: center;
+
+  &__quote {
+    font-size: variables.$fs-lg;
+    font-weight: variables.$fw-semibold;
+    color: variables.$color-ink;
+    line-height: 1.4;
+  }
+
+  &__author {
+    @include mixins.flex(row, flex-start, center, variables.$space-2);
+  }
+
+  &__avatar {
+    @include mixins.flex(row, center, center);
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background-color: #C4C4C4;
+
+    img {
+      width: 70%;
+      height: 70%;
+      object-fit: cover;
+    }
+  }
+
+  &__name {
+    font-weight: variables.$fw-regular;
+    color: variables.$color-ink;
+    opacity: 0.5;
+    text-align: left;
+  }
+
+  &__stars {
+    display: block;
+    width: 120px;
+    height: 20px;
+  }
+
+  // --- Desktop: alineado a la izquierda, avatar más chico ---
+  @include mixins.respond(lg) {
+    align-items: flex-start;
+    margin-inline: 0;
+    text-align: left;
+
+    &__avatar {
+      width: 80px;
+      height: 80px;
+
+      img {
+        width: 70px;
+        height: 70px;
+      }
+    }
+  }
+}
