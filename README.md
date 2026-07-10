@@ -20,9 +20,9 @@
     <td align="center"><strong>Mobile (360px)</strong></td>
   </tr>
   <tr>
-    <td align="center"><img src="assets/screenshots/preview_desktop_1440px.png" width="280" style="display:block;margin:0 auto;"></td>
-    <td align="center"><img src="assets/screenshots/preview_tablet_768px.png" width="180" style="display:block;margin:0 auto;"></td>
-    <td align="center"><img src="assets/screenshots/preview_mobile_360px.png" width="120" style="display:block;margin:0 auto;"></td>
+    <td align="center"><a href="assets/screenshots/desktop_1440px.png" target="_blank"><img src="assets/screenshots/preview_desktop_1440px.png" width="280"></a></td>
+    <td align="center"><a href="assets/screenshots/tablet_768px.png" target="_blank"><img src="assets/screenshots/preview_tablet_768px.png" width="180"></a></td>
+    <td align="center"><a href="assets/screenshots/mobile_360px.png" target="_blank"><img src="assets/screenshots/preview_mobile_360px.png" width="120"></a></td>
   </tr>
 </table>
 

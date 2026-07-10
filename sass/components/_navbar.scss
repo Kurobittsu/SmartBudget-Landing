@@ -46,7 +46,7 @@
     color: variables.$color-ink;
     font-size: variables.$fs-xl;
 
-    @include mixins.respond(md) {
+    @include mixins.respond(lg) {
       display: none;
     }
   }
@@ -70,7 +70,7 @@
       padding: variables.$space-3;
     }
 
-    @include mixins.respond(md) {
+    @include mixins.respond(lg) {
       position: static;
       flex-direction: row;
       align-items: center;

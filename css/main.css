@@ -359,7 +359,7 @@ body {
   color: #2D2D2D;
   font-size: 1.75rem;
 }
-@media (min-width: 768px) {
+@media (min-width: 992px) {
   .navbar__toggle {
     display: none;
   }
@@ -385,7 +385,7 @@ body {
   max-height: 320px;
   padding: 1.5rem;
 }
-@media (min-width: 768px) {
+@media (min-width: 992px) {
   .navbar__list {
     position: static;
     flex-direction: row;
