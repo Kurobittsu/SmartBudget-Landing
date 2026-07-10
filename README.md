@@ -20,9 +20,9 @@
     <td align="center"><strong>Mobile (360px)</strong></td>
   </tr>
   <tr>
-    <td><img src="assets/screenshots/preview_desktop_1440px.png" width="280"></td>
-    <td><img src="assets/screenshots/preview_tablet_768px.png" width="180"></td>
-    <td><img src="assets/screenshots/preview_mobile_360px.png" width="120"></td>
+    <td align="center"><img src="assets/screenshots/preview_desktop_1440px.png" width="280" style="display:block;margin:0 auto;"></td>
+    <td align="center"><img src="assets/screenshots/preview_tablet_768px.png" width="180" style="display:block;margin:0 auto;"></td>
+    <td align="center"><img src="assets/screenshots/preview_mobile_360px.png" width="120" style="display:block;margin:0 auto;"></td>
   </tr>
 </table>
 
@@ -51,10 +51,14 @@ Landing page para **SmartBudget**, una app ficticia de finanzas personales. El p
 
 ## Tecnologías
 
+<div align="center">
+
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![SASS](https://img.shields.io/badge/SASS-CC6699?style=for-the-badge&logo=sass&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap_4-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
 ![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
+
+</div>
 
 ---
 
